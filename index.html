@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Parking Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">PARKING LOT</p>
+      <h1>Car Parking Manager</h1>
+      <p class="muted">Record arrivals, check vehicles out, and review the day's activity.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Vehicle entry</h2>
+        <form id="entry-form">
+          <label>Vehicle number<input name="vehicleNumber" required maxlength="20" placeholder="ABC-123"></label>
+          <label>Vehicle type<select name="vehicleType"><option>Car</option><option>Motorcycle</option><option>Van</option><option>Truck</option></select></label>
+          <button type="submit">Record entry</button>
+        </form>
+      </article>
+      <article class="card">
+        <h2>Vehicle exit</h2>
+        <form id="exit-form">
+          <label>Vehicle number<input name="vehicleNumber" required maxlength="20" placeholder="ABC-123"></label>
+          <button type="submit">Record exit</button>
+        </form>
+        <p class="hint">Fee is rounded up to each started hour.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Find a vehicle</h2>
+      <form id="search-form" class="inline-form">
+        <label class="grow">Vehicle number<input name="vehicleNumber" required placeholder="ABC-123"></label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-results" class="results muted">Search results will appear here.</div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><div><h2>Daily report</h2><p class="muted">Based on entry date (UTC).</p></div><button id="report-button" class="secondary" type="button">Refresh report</button></div>
+      <div id="report-summary" class="summary muted">Loading report…</div>
+      <div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Type</th><th>Entry (UTC)</th><th>Exit (UTC)</th><th>Fee</th></tr></thead><tbody id="report-rows"></tbody></table></div>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <footer>Hourly rate is configured in the backend. Current default: 5 per hour.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
